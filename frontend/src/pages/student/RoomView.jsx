@@ -26,7 +26,10 @@ export default function RoomView() {
     setBooking(true);
     try {
       const { data } = await api.post(`/rooms/${modal.roomId}/book`, { bedLabel: modal.bedLabel, parentEmail });
-      updateUser({ hostel: hostelId, room: modal.roomId, bed: modal.bedLabel });
+      // Refresh full profile so context has populated hostel/room objects
+      const profileRes = await api.get('/students/profile');
+      const s = profileRes.data.data;
+      updateUser({ hostel: s.hostel, room: s.room, bed: s.bed });
       toast.success(`Bed ${data.data.bed} in Room ${data.data.roomNumber} booked!`);
       setModal(null);
       navigate('/profile');

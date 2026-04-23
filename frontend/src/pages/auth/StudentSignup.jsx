@@ -71,8 +71,8 @@ export default function StudentSignup() {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label className="label">Roll Number</label>
-              <input className="input uppercase" placeholder="02FE22BCS001" value={form.rollNo} onChange={set('rollNo')} required />
-              <p className="text-xs text-slate-400 mt-1">Format: 02FE(22-26)(dept code)001</p>
+              <input className="input" placeholder="22etccs012" value={form.rollNo} onChange={set('rollNo')} required />
+              <p className="text-xs text-slate-400 mt-1">Format: YYetcBRANCH### — e.g. 22etccs012, 23etcit045, 24etcec089</p>
             </div>
 
             <div className="grid grid-cols-2 gap-4">

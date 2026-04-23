@@ -7,7 +7,7 @@ const studentSchema = new mongoose.Schema(
       type: String,
       required: [true, 'Roll number is required'],
       unique: true,
-      match: [/^02fe(2[2-6])(bcs|bci|bme|bca|bee|bch|bcv)\d{3}$/i, 'Invalid roll number format'],
+      match: [/^\d{2}etc(cs|it|ec|ee|me|ce|ch|ae|bt)\d{3}$/i, 'Invalid roll number format. Example: 22etccs012'],
     },
     firstName: {
       type: String,
